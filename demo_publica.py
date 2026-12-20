@@ -57,6 +57,11 @@ explicacoes = {
         "A classificação é apenas ilustrativa e não ativa uma regra automática nesta versão.",
         "Um analista investigaria origem, destino e contexto em fontes autorizadas.",
     ),
+    "Força bruta SSH (Linux)": (
+        "Simula cinco falhas de autenticação SSH registradas no auth.log do Linux.",
+        "A regra gera alerta a partir de cinco falhas SSH do mesmo IP em dez minutos.",
+        "Um analista verificaria o IP de origem, usuários tentados e políticas de bloqueio (ex.: fail2ban).",
+    ),
     "Cenário completo": (
         "O lote reúne falhas, login bem-sucedido, alteração de arquivo e conexão fictícia.",
         "As cinco falhas do mesmo IP acionam a regra de autenticação.",
@@ -82,7 +87,8 @@ recentes = frame.assign(data=pd.to_datetime(frame["timestamp"], utc=True))
 recentes = recentes[(recentes["data"] >= agora - pd.Timedelta(minutes=10)) & (recentes["data"] <= agora)]
 alertas = []
 for evento_tipo, limite, regra in [("login_falho", 5, "5 ou mais falhas de login em 10 minutos"),
-                                   ("alteracao_arquivo", 3, "3 ou mais alterações de arquivo em 10 minutos")]:
+                                   ("alteracao_arquivo", 3, "3 ou mais alterações de arquivo em 10 minutos"),
+                                   ("ssh_falho", 5, "5 ou mais falhas SSH (Linux auth.log) em 10 minutos")]:
     contagens = recentes[recentes["tipo"] == evento_tipo].groupby("ip").size()
     alertas.extend({"ip": ip, "total": int(total), "regra": regra}
                    for ip, total in contagens.items() if total >= limite)
