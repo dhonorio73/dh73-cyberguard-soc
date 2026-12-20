@@ -5,6 +5,8 @@ Laboratório de segurança com eventos fictícios, API REST em Flask, SQLite e p
 ## Experimentar
 
 [Abrir demonstração pública](https://dh73-cyberguard-soc.streamlit.app/) — eventos fictícios isolados na sessão, sem monitoramento real. A versão local inclui API, banco SQLite e importação de CSV.
+
+![Painel do Dh73 CyberGuard SOC](./docs/preview.png)
 ## Funcionalidades
 
 - Registro e consulta de eventos com validação de IP, data, tipo e severidade.
@@ -88,3 +90,7 @@ O painel mostra uma linha do tempo por hora em UTC e permite baixar um relatóri
 Para importar dados fictícios, use a seção de importação no painel e selecione `exemplo_eventos.csv`. O arquivo deve ter UTF-8, cabeçalho `timestamp,ip,tipo,severidade,descricao`, no máximo 1 MB e 1.000 registros. A API valida o lote inteiro antes da gravação. A regra adicional identifica três alterações de arquivo do mesmo IP em dez minutos. Esses sinais são educacionais e não confirmam incidentes reais.
 
 **Criado por Douglas Honório.**
+
+## Licença
+
+Distribuído sob a licença MIT. Consulte o arquivo [LICENSE](./LICENSE).
