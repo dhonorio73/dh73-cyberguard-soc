@@ -8,6 +8,10 @@ Módulo de treinamento do **Dh73 CyberGuard SOC**, com cenários fictícios de s
 
 Abra `index.html` em Chrome, Edge ou Firefox. A interface usa HTML, CSS e JavaScript e pode ser utilizada no Windows, Linux ou macOS. Não exige instalação do Azure ou Node.js.
 
+O mapa mostra cinco ativos fictícios com ícones. O risco de cada cartão é a maior severidade entre seus incidentes ainda abertos. O ativo de backup começa sem alertas; isso não comprova ausência de vulnerabilidades. Resolver um exercício atualiza o cartão, e o botão Investigar abre o caso correspondente.
+
+A barra lateral mostra ativos e incidentes abertos. Máscaras digitais decorativas descem ao fundo; a animação é desativada pela preferência de movimento reduzido e em telas pequenas.
+
 Selecione um incidente, examine as evidências e escolha uma resposta. Execute a correlação para consultar alertas, simule novos eventos ou exporte um relatório JSON. A pontuação representa a conclusão dos cinco exercícios. Recarregar ou reiniciar descarta o progresso; o botão Reiniciar também limpa filtros e correlações.
 
 ## Regras de correlação
@@ -40,7 +44,8 @@ Os workflows ficam em `.github/workflows/` na raiz do repositório, com testes N
 
 - `index.html`: interface e estilos responsivos.
 - `styles.css` e `eye.svg`: identidade visual DarkPulse.
-- `app.js`: dados fictícios, decisões, correlação e exportação.
+- `app.js`: dados, estado e funções nomeadas para renderização, decisões, correlação e exportação.
+- `icons/`: ícones SVG locais dos ativos e da animação decorativa.
 - `tests/`: testes nativos do Node.js.
 - `scripts/security-check.cjs`: busca simples de padrões potencialmente inseguros.
 - `LICENSE`: licença MIT original.
@@ -52,7 +57,7 @@ Não recebe telemetria, não persiste dados, não conecta à API Flask e não mo
 ## Evolução
 
 - Validar execuções remotas de CI e testar navegadores reais.
-- Melhorar a organização do JavaScript.
+- Ampliar a cobertura de interações em navegadores reais.
 - Ampliar cenários educativos e avaliar integração opcional com a API.
 
 Distribuído sob a [licença MIT original](LICENSE), com os créditos preservados.

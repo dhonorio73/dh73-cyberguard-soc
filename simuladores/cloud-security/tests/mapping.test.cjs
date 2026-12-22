@@ -1,19 +1,8 @@
 "use strict";
 const test=require('node:test');
 const assert=require('node:assert/strict');
-const fs=require('node:fs');
-const path=require('node:path');
-const vm=require('node:vm');
-// Extract the actual mapping and detection functions used by the browser.
-// This avoids maintaining a second copy of the production rules in tests.
-const source=fs.readFileSync(path.join(__dirname,'..','app.js'),'utf8');
-function between(start,end){const a=source.indexOf(start),b=source.indexOf(end,a);assert.ok(a>=0&&b>a,`Missing source markers: ${start}`);return source.slice(a,b)}
-const definitions=between('const mitreCatalog=', 'let alerts=[];');
-const correlation=between('function correlate(events){','function renderSIEM()');
-const cases=between('const caseMitre=', 'function renderCase()');
-const context=vm.createContext({});
-vm.runInContext(definitions+'\n'+correlation+'\n'+cases+'\nthis.api={mitreCatalog,ruleMitre,caseMitre,mitreForRule,correlate};',context);
-const {mitreCatalog,ruleMitre,caseMitre,mitreForRule,correlate}=context.api;
+// Importa o motor real, sem depender da posição ou formatação das funções.
+const {mitreCatalog,ruleMitre,caseMitre,mitreForRule,correlate}=require('../app.js');
 const e=(event,minute,entity,ip='198.51.100.24',server='AZ-DB-01')=>({event,minute,entity,ip,server});
 const ids=arr=>Array.from(arr,x=>x.id);
 const plain=arr=>JSON.parse(JSON.stringify(arr));

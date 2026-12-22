@@ -14,3 +14,91 @@ select,input,.logs{background:#09090e;border-color:#574265}.choice{background:#1
 td,th,.server,.logline{border-color:#2c2238}th{color:#ae9cc3}td{color:#e2daec}footer{color:#a697b7}
 /* Permite rolagem nas tabelas sem ampliar a página em telas pequenas. */
 .panel,.layout,.main,.side{min-width:0}.logline{overflow-wrap:anywhere}.server{flex-wrap:wrap}
+
+/* Cartões de ativos: o contorno representa o incidente simulado mais severo. */
+.server-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 195px), 1fr));
+  gap: 12px;
+}
+.server-card {
+  min-width: 0;
+  padding: 16px;
+  border: 1px solid #41344f;
+  border-left: 3px solid var(--risk-color, #54a8ff);
+  border-radius: 12px;
+  background: #0c0a12;
+}
+.server-heading { display: flex; align-items: center; gap: 10px; }
+.server-heading img { flex-shrink: 0; }
+.server-heading strong { font-size: 13px; overflow-wrap: anywhere; }
+.server-card p { margin: 10px 0 0; }
+.server-risk { color: var(--risk-color); font-size: 12px; font-weight: 700; }
+.server-critical { --risk-color: #ff7189; }
+.server-high { --risk-color: #ffbd78; }
+.server-medium { --risk-color: #f2d46e; }
+.server-low { --risk-color: #9bc8ff; }
+.server-clear { --risk-color: #72dfb5; }
+.server-investigate { margin-top: 12px; width: 100%; font-size: 12px; }
+.mitre-link { color: #9bc8ff; }
+
+/* Barra lateral: mantém a navegação visível e o resumo no rodapé da janela. */
+.side {
+  position: sticky;
+  top: 0;
+  align-self: start;
+  height: 100vh;
+  height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+.side > :not(.ai-rain) { position: relative; z-index: 1; }
+.sidefoot { margin-top: 16px; }
+.sidebar-summary {
+  margin-top: auto;
+  padding: 16px 12px;
+  border: 1px solid #593376;
+  border-radius: 12px;
+  background: #100b19e8;
+}
+.sidebar-summary .eyebrow { margin: 0 0 12px; }
+.sidebar-summary > div { display: flex; justify-content: space-between; gap: 8px; margin: 8px 0; font-size: 12px; color: #c5b6d9; }
+.sidebar-summary strong { color: #cfacff; }
+.sidebar-summary p:last-child { margin-bottom: 0; }
+
+/* Chuva de máscaras digitais: camada decorativa sem interação com o menu. */
+.ai-rain { position: absolute; inset: 0; overflow: hidden; pointer-events: none; opacity: .2; }
+.ai-drop { position: absolute; top: -60px; animation: mask-fall 20s linear infinite; filter: drop-shadow(0 -18px 9px #7b3fcc); }
+.ai-drop-1 { left: 7%; animation-delay: -3s; }
+.ai-drop-2 { left: 24%; animation-delay: -13s; animation-duration: 26s; }
+.ai-drop-3 { left: 42%; animation-delay: -8s; animation-duration: 23s; }
+.ai-drop-4 { left: 60%; animation-delay: -17s; animation-duration: 29s; }
+.ai-drop-5 { left: 80%; animation-delay: -5s; animation-duration: 25s; }
+.ai-drop-6 { left: 16%; animation-delay: -22s; animation-duration: 31s; }
+.ai-drop-7 { left: 70%; animation-delay: -11s; animation-duration: 34s; }
+@keyframes mask-fall {
+  from { transform: translateY(-60px); }
+  to { transform: translateY(calc(100vh + 120px)); }
+}
+
+/* Acessibilidade: respeita a preferência de reduzir movimento no sistema. */
+@media (prefers-reduced-motion: reduce) {
+  .ai-rain { display: none; }
+  .ai-drop { animation: none; }
+  .fill { transition: none; }
+}
+
+/* Em telas pequenas ou baixas, o menu volta ao fluxo para não ocultar controles. */
+@media (max-width: 650px), (max-height: 660px) {
+  .side { position: relative; height: auto; min-height: 0; }
+  .sidebar-summary { margin-top: 20px; }
+}
+@media (max-width: 650px) {
+  .sidebar-summary { display: none; }
+  .brand-eye { display: inline-block; vertical-align: middle; width: 36px; height: 26px; margin: 0 6px 0 0; }
+  .ai-rain { display: none; }
+}
+
+/* Inventário em faixa própria: evita espaço vazio ao lado da tabela de incidentes. */
+.asset-layout { grid-template-columns: 1fr; }
