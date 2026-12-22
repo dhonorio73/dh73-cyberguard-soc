@@ -1,90 +1,162 @@
 # Dh73 CyberGuard SOC
 
-Laboratório de segurança com eventos fictícios, API REST em Flask, SQLite e painel Streamlit. Criado por Douglas Honório para aprendizado e portfólio.
+Laboratório educacional de Security Operations Center, desenvolvido por **Douglas Honório**, com análise de eventos fictícios e treinamento interativo de segurança em nuvem.
 
-## Experimentar
+[Experimentar o SOC](https://dh73-cyberguard-soc.streamlit.app/) · [Simulador Cloud Security](simuladores/cloud-security/README.md) · [GitHub Actions](https://github.com/dhonorio73/dh73-cyberguard-soc/actions)
 
-[Abrir demonstração pública](https://dh73-cyberguard-soc.streamlit.app/) — eventos fictícios isolados na sessão, sem monitoramento real. A versão local inclui API, banco SQLite e importação de CSV.
+## Visão geral
+
+O projeto reúne duas experiências complementares de Blue Team:
+
+| Módulo | Objetivo | Tecnologias |
+| --- | --- | --- |
+| SOC local | Registrar eventos, consultar alertas, filtrar dados e gerar relatórios | Python 3.12, Flask, SQLite, Streamlit |
+| DarkPulse V9 — Cloud Security Simulator | Investigar incidentes fictícios, praticar decisões e correlacionar eventos | HTML, CSS, JavaScript, testes nativos do Node.js |
+
+A demonstração pública do SOC usa dados fictícios isolados por sessão. O simulador cloud é independente e funciona no navegador: seus eventos não são enviados à API Python.
+
 ## Funcionalidades
 
-- Registro e consulta de eventos com validação de IP, data, tipo e severidade.
-- Regras demonstrativas: cinco falhas de login ou três alterações de arquivo do mesmo IP em dez minutos.
-- Painel com indicadores, filtros e gráfico de severidade.
-- Simulador de eventos e testes automatizados.
-- Persistência local em SQLite e execução opcional com Docker.
+**SOC em Python**
 
-Os IPs de exemplo são reservados para documentação. O projeto não varre redes, não bloqueia IPs e não detecta botnets, rootkits ou malware real. A API não tem autenticação e é destinada somente a uso local. Não exponha os serviços na internet ou use dados sensíveis.
+- API REST com validação de IP, timestamp, tipo e severidade.
+- Alertas para cinco falhas de login ou três alterações de arquivo do mesmo IP em dez minutos.
+- Dashboard com indicadores, filtros e linha do tempo por hora em UTC.
+- Importação de CSV fictício, relatório HTML e impressão em PDF pelo navegador.
+- Persistência local em SQLite, geração de cenários e execução opcional com Docker.
 
-## Executar localmente
+**Treinamento cloud**
 
-Requer Python 3.12. No PowerShell, a partir desta pasta:
+- Quatro ativos e cinco incidentes fictícios com investigação guiada.
+- Feedback sobre decisões e pontuação de conclusão dos exercícios.
+- Correlação de autenticação, exposição administrativa e acesso anônimo a armazenamento.
+- Referências MITRE ATT&CK como hipóteses, filtros por severidade e busca por IP, identidade ou evento.
+- Injeção de eventos sintéticos, reinício da sessão e exportação JSON.
+
+## Arquitetura
+
+```text
+SOC local
+  simular.py / CSV → API Flask → SQLite
+                        ↑
+                  dashboard Streamlit → relatório HTML
+
+Demonstração pública
+  demo_publica.py → dados fictícios em memória por sessão
+
+Treinamento cloud
+  index.html → app.js → correlação e decisões em memória → JSON local
+```
+
+## Executar o SOC
+
+Requer Python 3.12. No Windows, usando PowerShell:
 
 ```powershell
-python -m venv .venv
+py -3.12 -m venv .venv
 .\.venv\Scripts\Activate.ps1
 python -m pip install -r requirements.txt
 python api.py
 ```
 
-Em outro terminal, com o mesmo ambiente ativo:
+No Linux ou macOS:
 
-```powershell
+```sh
+python3.12 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements.txt
+python api.py
+```
+
+Em outro terminal, ative o mesmo ambiente e execute:
+
+```sh
 python simular.py
 streamlit run dashboard.py --server.port 8502
 ```
 
-Abra http://localhost:8502. O simulador adiciona novos eventos a cada execução. A regra de alerta considera somente os últimos dez minutos em UTC; o alerta desaparece após esse período. A lista é limitada aos 1.000 eventos mais recentes. O banco fica em `data/eventos.db`.
+Abra http://localhost:8502. O banco fica em `data/eventos.db`. Cada execução do simulador adiciona eventos; os alertas consideram os últimos dez minutos em UTC e a consulta lista até 1.000 eventos recentes.
 
-## Demonstração para portfólio
+Para a demonstração sem API nem persistência:
 
-O arquivo demo_publica.py funciona com dados fictícios isolados em cada sessão, sem iniciar a API nem persistir dados. Para executar: streamlit run demo_publica.py. Ao encerrar a sessão, os dados são perdidos. Esta versão educacional não aceita logs reais de clientes.
+```sh
+streamlit run demo_publica.py
+```
+
+## Executar o simulador cloud
+
+Abra [`simuladores/cloud-security/index.html`](simuladores/cloud-security/index.html) em um navegador moderno no Windows, Linux ou macOS. Não exige instalação, conta Azure ou Node.js para usar a interface.
+
+Os dados ficam em memória e são descartados ao recarregar a página. Veja [regras, comandos de teste e limitações do módulo](simuladores/cloud-security/README.md).
+
+## Testes e integração contínua
+
+Na raiz, com o ambiente Python ativo:
+
+```sh
+python -m pytest -q
+```
+
+Para o módulo cloud, com Node.js 22 ou 24, também a partir da raiz:
+
+```sh
+node --check simuladores/cloud-security/app.js
+node simuladores/cloud-security/scripts/security-check.cjs
+node --test simuladores/cloud-security/tests/dashboard-ui.test.cjs simuladores/cloud-security/tests/mapping.test.cjs
+```
+
+Não é necessário `npm install`. Os testes JavaScript usam módulos nativos e DOM simulado; não substituem testes visuais de navegador.
+
+| Workflow | Configuração |
+| --- | --- |
+| Testes Python | Python 3.12 em Ubuntu, Windows e macOS: 3 jobs |
+| Cloud Security Simulator CI | Node.js 22 e 24 nos três sistemas: 6 jobs |
+| CodeQL Security Analysis | Análise estática de Python e JavaScript |
+| Secret Detection | Gitleaks no repositório e histórico |
+| Dependency Review | Revisão de alterações em dependências em pull requests |
+| Dependabot | Atualizações semanais de dependências Python e GitHub Actions |
+
+**Estado de validação:** a configuração dos workflows não comprova aprovação. Consulte a aba [Actions](https://github.com/dhonorio73/dh73-cyberguard-soc/actions) após publicar as alterações. A execução depende da disponibilidade dos recursos e permissões do repositório. O scanner local usa padrões simples e não garante ausência de vulnerabilidades. O módulo cloud não tem dependências npm.
 
 ## Docker
 
-Com Docker e Docker Compose instalados:
-
-```bash
+```sh
 docker compose up --build -d
 docker compose exec api python simular.py
 ```
 
-Acesse http://localhost:8502. Para parar: `docker compose down`. O volume nomeado mantém os dados entre reinícios. As portas são publicadas apenas em localhost.
+Abra http://localhost:8502. Para parar, execute `docker compose down`. O volume nomeado mantém os dados entre reinícios; as portas são publicadas em localhost. O Docker executa o SOC Python; o módulo cloud é aberto separadamente no navegador.
 
-## API
+## API e importação
 
-- `GET /saude`: estado básico do serviço.
-- `GET /eventos`: eventos, com filtros opcionais `tipo` e `severidade`.
-- `POST /eventos`: registra evento JSON com `timestamp` ISO 8601 com fuso, `ip`, `tipo`, `severidade` e `descricao`.
-- `GET /alertas`: resultados da regra de falhas de login.
+| Método | Rota | Função |
+| --- | --- | --- |
+| GET | `/saude` | Estado básico do serviço |
+| GET | `/eventos` | Consulta com filtros opcionais `tipo` e `severidade` |
+| POST | `/eventos` | Registra evento validado |
+| GET | `/alertas` | Consulta alertas das regras educativas |
 
-A API é um laboratório sem autenticação, limitação de requisições ou coleta em tempo real; não representa um SIEM de produção. Valores de severidade: `baixa`, `media`, `alta`, `critica`. Tipos: `login_falho`, `login_sucesso`, `alteracao_arquivo`, `conexao_suspeita`.
+O evento utiliza `timestamp` ISO 8601 com fuso, `ip`, `tipo`, `severidade` e `descricao`. Severidades: `baixa`, `media`, `alta`, `critica`. Tipos: `login_falho`, `login_sucesso`, `alteracao_arquivo`, `conexao_suspeita`.
 
-## Testes
+Para importar dados fictícios pelo dashboard, use `exemplo_eventos.csv`: UTF-8, cabeçalho `timestamp,ip,tipo,severidade,descricao`, até 1 MB e 1.000 registros. O lote inteiro é validado antes da gravação. Os alertas do relatório são gerais e refletem a janela de dez minutos no instante da consulta.
 
-```bash
-python -m pytest -q
-```
+## Segurança e escopo
 
-## Evolução para uso comercial
+Este projeto é um laboratório para aprendizado e portfólio. Não coleta telemetria real, não varre redes, não bloqueia IPs e não comprova detecção de malware. Os IPs de exemplo são reservados para documentação.
 
-O CyberGuard é atualmente um laboratório local com dados fictícios. Os itens abaixo são objetivos futuros e ainda não são funcionalidades prontas para clientes.
+A API não possui autenticação nem limitação de requisições e deve permanecer em ambiente local. Não exponha os serviços na internet nem importe dados sensíveis. A demonstração pública não deve receber logs de clientes.
 
-1. **Acesso seguro:** adicionar autenticação, permissões por função, proteção das credenciais, limitação de requisições e conexões HTTPS.
-2. **Dados e clientes:** avaliar PostgreSQL ou Supabase, migrações, backups com testes de restauração, retenção e isolamento comprovado entre clientes.
-3. **Coleta e análise reais:** integrar fontes autorizadas, validar e normalizar logs, desenvolver novas regras e medir sua precisão e seus falsos positivos. As simulações atuais não comprovam a detecção de malware.
-4. **Privacidade e governança:** definir quais dados serão tratados, sua finalidade e período de retenção; avaliar obrigações aplicáveis, inclusive a LGPD, e responsabilidades contratuais com orientação especializada.
-5. **Operação e segurança:** estabelecer monitoramento da aplicação, trilhas de auditoria, resposta a incidentes, gestão de vulnerabilidades, atualizações e testes de segurança independentes.
-6. **Qualidade e entrega:** ampliar testes de integração, carga e recuperação; automatizar verificações e testar o Docker em ambiente adequado.
-7. **Oferta comercial:** validar o problema com potenciais clientes, definir público, funcionalidades, custos, suporte, termos de uso e modelo de cobrança.
+O módulo cloud não acessa Azure, Entra ID ou Microsoft Sentinel. Resolver um exercício não altera infraestrutura; sua pontuação não equivale ao Secure Score do Microsoft Defender for Cloud. As associações MITRE não confirmam ataques.
 
-A escolha da hospedagem deve considerar os termos de uso, a proteção dos dados e a continuidade do serviço. No Streamlit Community Cloud, o armazenamento local não garante persistência; não use esta demonstração para dados reais de clientes. Referências: [documentação do Streamlit](https://docs.streamlit.io/develop/concepts/connections/connecting-to-data) e [guia de segurança da ANPD](https://www.gov.br/anpd/pt-br/assuntos/noticias/anpd-publica-guia-de-seguranca-da-informacao-para-agentes-de-tratamento-de-pequeno-porte).
+## Próximas evoluções
 
+- Validar os workflows nos três sistemas e ampliar testes em navegador real.
+- Adicionar cenários educativos de VPN, DNS privado e Key Vault.
+- Avaliar uma integração opcional entre o simulador cloud e a API com esquema de eventos definido.
+- Antes de qualquer uso real: implementar autenticação, autorização, isolamento de dados, auditoria, backups, retenção e testes de segurança.
 
+## Autoria e licença
 
-## Relatórios e importação
+**Douglas Honório — Dh73 CyberGuard SOC.**
 
-O painel mostra uma linha do tempo por hora em UTC e permite baixar um relatório HTML dos eventos filtrados. O navegador pode imprimir o relatório em PDF. Os alertas no relatório são gerais e representam a janela de dez minutos no instante da consulta.
-
-Para importar dados fictícios, use a seção de importação no painel e selecione `exemplo_eventos.csv`. O arquivo deve ter UTF-8, cabeçalho `timestamp,ip,tipo,severidade,descricao`, no máximo 1 MB e 1.000 registros. A API valida o lote inteiro antes da gravação. A regra adicional identifica três alterações de arquivo do mesmo IP em dez minutos. Esses sinais são educacionais e não confirmam incidentes reais.
-
-**Criado por Douglas Honório.**
+O módulo Cloud Security Simulator preserva a [licença MIT e os créditos originais](simuladores/cloud-security/LICENSE). Essa licença refere-se ao módulo importado; não estabelece uma licença para todo o código Python do repositório.

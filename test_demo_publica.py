@@ -4,6 +4,8 @@ from pathlib import Path
 from streamlit.testing.v1 import AppTest
 
 APP = str(Path(__file__).with_name("demo_publica.py"))
+# A primeira carga do Streamlit pode superar 15 s no Windows.
+APP_TIMEOUT = 60
 
 
 def valor(app, rotulo):
@@ -11,7 +13,7 @@ def valor(app, rotulo):
 
 
 def test_cenario_filtro_e_reinicio():
-    app = AppTest.from_file(APP).run(timeout=15)
+    app = AppTest.from_file(APP, default_timeout=APP_TIMEOUT).run()
     assert not app.exception
     assert valor(app, "Eventos filtrados") == "8"
 
@@ -30,8 +32,8 @@ def test_cenario_filtro_e_reinicio():
 
 
 def test_visitantes_tem_sessoes_separadas():
-    primeiro = AppTest.from_file(APP).run(timeout=15)
-    segundo = AppTest.from_file(APP).run(timeout=15)
+    primeiro = AppTest.from_file(APP, default_timeout=APP_TIMEOUT).run()
+    segundo = AppTest.from_file(APP, default_timeout=APP_TIMEOUT).run()
     primeiro.sidebar.selectbox[0].select("Acesso autorizado").run()
     primeiro.sidebar.button[0].click().run()
     assert not primeiro.exception
