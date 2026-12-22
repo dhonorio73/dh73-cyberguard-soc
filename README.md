@@ -15,19 +15,21 @@ O projeto reúne duas experiências complementares de Blue Team:
 
 A demonstração pública do SOC usa dados fictícios isolados por sessão. O simulador cloud é independente e funciona no navegador: seus eventos não são enviados à API Python.
 
+![Painel do Dh73 CyberGuard SOC](docs/preview.png)
 ## Funcionalidades
 
 **SOC em Python**
 
 - API REST com validação de IP, timestamp, tipo e severidade.
-- Alertas para cinco falhas de login ou três alterações de arquivo do mesmo IP em dez minutos.
+- Alertas para cinco falhas de login, cinco falhas SSH ou três alterações de arquivo do mesmo IP em dez minutos.
 - Dashboard com indicadores, filtros e linha do tempo por hora em UTC.
 - Importação de CSV fictício, relatório HTML e impressão em PDF pelo navegador.
 - Persistência local em SQLite, geração de cenários e execução opcional com Docker.
 
 **Treinamento cloud**
 
-- Quatro ativos e cinco incidentes fictícios com investigação guiada.
+- Cinco ativos e cinco incidentes fictícios com investigação guiada.
+- Cartões com ícones e classificação de risco baseada nos incidentes fictícios abertos.
 - Feedback sobre decisões e pontuação de conclusão dos exercícios.
 - Correlação de autenticação, exposição administrativa e acesso anônimo a armazenamento.
 - Referências MITRE ATT&CK como hipóteses, filtros por severidade e busca por IP, identidade ou evento.
@@ -136,7 +138,7 @@ Abra http://localhost:8502. Para parar, execute `docker compose down`. O volume 
 | POST | `/eventos` | Registra evento validado |
 | GET | `/alertas` | Consulta alertas das regras educativas |
 
-O evento utiliza `timestamp` ISO 8601 com fuso, `ip`, `tipo`, `severidade` e `descricao`. Severidades: `baixa`, `media`, `alta`, `critica`. Tipos: `login_falho`, `login_sucesso`, `alteracao_arquivo`, `conexao_suspeita`.
+O evento utiliza `timestamp` ISO 8601 com fuso, `ip`, `tipo`, `severidade` e `descricao`. Severidades: `baixa`, `media`, `alta`, `critica`. Tipos: `login_falho`, `login_sucesso`, `alteracao_arquivo`, `conexao_suspeita`, `ssh_falho`.
 
 Para importar dados fictícios pelo dashboard, use `exemplo_eventos.csv`: UTF-8, cabeçalho `timestamp,ip,tipo,severidade,descricao`, até 1 MB e 1.000 registros. O lote inteiro é validado antes da gravação. Os alertas do relatório são gerais e refletem a janela de dez minutos no instante da consulta.
 
@@ -159,4 +161,4 @@ O módulo cloud não acessa Azure, Entra ID ou Microsoft Sentinel. Resolver um e
 
 **Douglas Honório — Dh73 CyberGuard SOC.**
 
-O módulo Cloud Security Simulator preserva a [licença MIT e os créditos originais](simuladores/cloud-security/LICENSE). Essa licença refere-se ao módulo importado; não estabelece uma licença para todo o código Python do repositório.
+Distribuído sob a [licença MIT](LICENSE). O módulo Cloud Security Simulator preserva também sua [licença e créditos originais](simuladores/cloud-security/LICENSE).

@@ -9,7 +9,7 @@ from flask import Flask, jsonify, request
 
 app = Flask(__name__)
 DB_PATH = os.environ.get("CYBERGUARD_DB", "data/eventos.db")
-TIPOS = {"login_falho", "login_sucesso", "alteracao_arquivo", "conexao_suspeita"}
+TIPOS = {"login_falho", "login_sucesso", "alteracao_arquivo", "conexao_suspeita", "ssh_falho"}
 SEVERIDADES = {"baixa", "media", "alta", "critica"}
 
 
@@ -125,6 +125,13 @@ def alertas():
             (inicio, fim)).fetchall()
     resultado.extend({"ip": r["ip"], "total": r["total"],
                       "regra": "3 ou mais alterações de arquivo em 10 minutos"} for r in alteracoes)
+    with conectar() as con:
+        ssh_falhas = con.execute("""SELECT ip, COUNT(*) AS total FROM eventos
+            WHERE tipo = 'ssh_falho' AND timestamp >= ? AND timestamp <= ?
+            GROUP BY ip HAVING COUNT(*) >= 5 ORDER BY total DESC, ip""",
+            (inicio, fim)).fetchall()
+    resultado.extend({"ip": r["ip"], "total": r["total"],
+                      "regra": "5 ou mais falhas SSH (Linux auth.log) em 10 minutos"} for r in ssh_falhas)
     return jsonify(resultado)
 
 

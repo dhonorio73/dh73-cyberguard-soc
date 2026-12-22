@@ -7,6 +7,7 @@ CENARIOS = {
     "Acesso autorizado": "Um login bem-sucedido de exemplo para comparar eventos normais.",
     "Alteração de arquivo": "Registra uma suposta alteração em arquivo de teste, sem acessar arquivos reais.",
     "Conexão suspeita": "Registra uma conexão fictícia para análise; não faz conexão de rede.",
+    "Força bruta SSH (Linux)": "Cinco falhas SSH simulando auth.log do Linux; aciona a regra de dez minutos.",
     "Cenário completo": "Gera todos os eventos anteriores em um único lote.",
 }
 
@@ -33,6 +34,10 @@ def gerar_cenario(nome, agora=None):
         ],
         "Conexão suspeita": [
             evento("203.0.113.4", "conexao_suspeita", "alta", "Simulação: conexão hipotética para análise.")
+        ],
+        "Força bruta SSH (Linux)": [
+            evento("203.0.113.22", "ssh_falho", "alta",
+                   "Simulação auth.log: Failed password for invalid user admin port 22 ssh2.", i) for i in range(5)
         ],
     }
     if nome == "Cenário completo":

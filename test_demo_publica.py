@@ -15,12 +15,12 @@ def valor(app, rotulo):
 def test_cenario_filtro_e_reinicio():
     app = AppTest.from_file(APP, default_timeout=APP_TIMEOUT).run()
     assert not app.exception
-    assert valor(app, "Eventos filtrados") == "8"
+    assert valor(app, "Eventos filtrados") == "13"
 
     app.sidebar.selectbox[0].select("Acesso autorizado").run()
     app.sidebar.button[0].click().run()
     assert not app.exception
-    assert valor(app, "Eventos filtrados") == "9"
+    assert valor(app, "Eventos filtrados") == "14"
 
     app.main.selectbox[0].select("login_sucesso").run()
     assert not app.exception
@@ -38,6 +38,6 @@ def test_visitantes_tem_sessoes_separadas():
     primeiro.sidebar.button[0].click().run()
     assert not primeiro.exception
     assert not segundo.exception
-    assert valor(primeiro, "Eventos filtrados") == "9"
-    assert valor(segundo, "Eventos filtrados") == "8"
+    assert valor(primeiro, "Eventos filtrados") == "14"
+    assert valor(segundo, "Eventos filtrados") == "13"
 

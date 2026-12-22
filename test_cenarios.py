@@ -13,7 +13,8 @@ def test_cenarios_geram_eventos_validos():
         for evento in eventos:
             validar(evento)
     assert len(gerar_cenario("Falhas de autenticação", agora)) == 5
-    assert len(gerar_cenario("Cenário completo", agora)) == 8
+    assert len(gerar_cenario("Força bruta SSH (Linux)", agora)) == 5
+    assert len(gerar_cenario("Cenário completo", agora)) == 13
 
 
 def test_cenario_desconhecido():
