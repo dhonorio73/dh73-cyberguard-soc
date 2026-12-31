@@ -1,0 +1,28 @@
+<!doctype html><html lang="pt-br"><meta charset="utf-8"><title>8 eventos · 1 alerta</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#e7edf2;color:#162d43;font-family:Arial,sans-serif;padding:28px}
+article{width:1120px;background:white;padding:40px;border-top:8px solid #087e8b;margin:auto}
+.tag{color:#087e8b;font-weight:bold;font-size:16px;letter-spacing:1px}h1{font-size:32px;margin:14px 0}p{font-size:18px;line-height:1.5}
+pre{background:#142b40;color:#f5f8fa;padding:24px;font:17px/1.6 Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere;border-radius:8px}
+footer{margin-top:22px;padding-top:18px;border-top:1px solid #cbd5e1;color:#4a6072;font-size:16px;line-height:1.5}
+table{border-collapse:collapse;width:100%;font-size:17px}td,th{border-bottom:1px solid #dae3eb;padding:10px;text-align:left}th{background:#eef6f7}
+.note{background:#eef6f7;border-left:4px solid #087e8b;padding:16px;font-size:18px;line-height:1.5}
+</style><article id="evidencia"><div class="tag">DOUGLAS HONÓRIO · LABORATÓRIO SOC N1</div>
+<h1>8 eventos · 1 alerta</h1><p>Cenário original restaurado: cinco falhas da Ana e depois um sucesso.</p><pre># Resultado automatico — simulacao local
+
+Registros analisados: 8
+Alertas para triagem: 1
+
+Regra: pelo menos 5 falhas e depois sucesso, para o mesmo usuario e IP,
+nos 10 minutos anteriores ao sucesso (limite de 10 minutos incluido).
+
+- Usuario: ana | IP: 192.0.2.10 | Falhas: 5 | Inicio: 2026-12-30T10:00:00+00:00 | Sucesso: 2026-12-30T10:07:00+00:00
+
+Este padrao pede investigacao; nao confirma invasao.
+Nao houve bloqueio, acesso a contas nem consulta a redes externas.
+
+Arquivo gerado: resultados/resultado_automatico.md
+</pre><div class="note">O padrão exige investigação, mas não confirma invasão.</div>
+<footer>Dados fictícios · Python local · Reprodução para documentação por automação assistida por IA.<br>
+Captura de relatório HTML com saída real do script; não é uma captura do VS Code do aluno.<br>
+Execução original do aluno e comparação documentadas em MEU_RELATORIO.md. Não houve uso de Sentinel ou contas reais.</footer></article></html>

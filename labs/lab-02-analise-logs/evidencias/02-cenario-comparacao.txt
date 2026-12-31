@@ -1,0 +1,13 @@
+# Resultado automatico — simulacao local
+
+Registros analisados: 6
+Alertas para triagem: 0
+
+Regra: pelo menos 5 falhas e depois sucesso, para o mesmo usuario e IP,
+nos 10 minutos anteriores ao sucesso (limite de 10 minutos incluido).
+
+
+Este padrao pede investigacao; nao confirma invasao.
+Nao houve bloqueio, acesso a contas nem consulta a redes externas.
+
+Arquivo gerado: resultados/resultado_automatico.md

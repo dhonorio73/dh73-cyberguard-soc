@@ -1,0 +1,17 @@
+<!doctype html><html lang="pt-br"><meta charset="utf-8"><title>Do registro à triagem</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#e7edf2;color:#162d43;font-family:Arial,sans-serif;padding:28px}
+article{width:1120px;background:white;padding:40px;border-top:8px solid #087e8b;margin:auto}
+.tag{color:#087e8b;font-weight:bold;font-size:16px;letter-spacing:1px}h1{font-size:32px;margin:14px 0}p{font-size:18px;line-height:1.5}
+pre{background:#142b40;color:#f5f8fa;padding:24px;font:17px/1.6 Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere;border-radius:8px}
+footer{margin-top:22px;padding-top:18px;border-top:1px solid #cbd5e1;color:#4a6072;font-size:16px;line-height:1.5}
+table{border-collapse:collapse;width:100%;font-size:17px}td,th{border-bottom:1px solid #dae3eb;padding:10px;text-align:left}th{background:#eef6f7}
+.note{background:#eef6f7;border-left:4px solid #087e8b;padding:16px;font-size:18px;line-height:1.5}
+</style><article id="evidencia"><div class="tag">DOUGLAS HONÓRIO · LABORATÓRIO SOC N1</div>
+<h1>Do registro à triagem</h1><p>Oito eventos fictícios: confira a evidência antes de concluir.</p><table><tr><th>Horário UTC</th><th>Usuário</th><th>Origem</th><th>Resultado</th></tr><tr><td>10:00:00</td><td>ana</td><td>192.0.2.10</td><td>falha</td></tr><tr><td>10:01:00</td><td>ana</td><td>192.0.2.10</td><td>falha</td></tr><tr><td>10:02:00</td><td>bruno</td><td>198.51.100.20</td><td>falha</td></tr><tr><td>10:03:00</td><td>ana</td><td>192.0.2.10</td><td>falha</td></tr><tr><td>10:04:00</td><td>bruno</td><td>198.51.100.20</td><td>sucesso</td></tr><tr><td>10:05:00</td><td>ana</td><td>192.0.2.10</td><td>falha</td></tr><tr><td>10:06:00</td><td>ana</td><td>192.0.2.10</td><td>falha</td></tr><tr><td>10:07:00</td><td>ana</td><td>192.0.2.10</td><td>sucesso</td></tr></table>
+<p><b>Hipótese legítima:</b> a usuária pode ter errado a senha antes de acertar.</p>
+<p><b>Contexto pendente:</b> confirmar as tentativas com Ana, dispositivo, MFA e atividades após o login.</p>
+<div class="note"><b>Conclusão:</b> alerta para investigação. Ainda não há contexto suficiente para confirmar invasão ou classificar como falso positivo.</div>
+<footer>Dados fictícios · Python local · Reprodução para documentação por automação assistida por IA.<br>
+Captura de relatório HTML com saída real do script; não é uma captura do VS Code do aluno.<br>
+Execução original do aluno e comparação documentadas em MEU_RELATORIO.md. Não houve uso de Sentinel ou contas reais.</footer></article></html>

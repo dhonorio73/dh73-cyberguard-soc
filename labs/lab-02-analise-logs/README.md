@@ -68,3 +68,17 @@ Não detecta sequências sem sucesso, falhas distribuídas entre vários IPs, pa
 ## Critério de conclusão
 
 Você executou os comandos, confirmou o resultado no CSV, explicou o teste de alteração e preencheu o relatório. Só depois vamos selecionar evidências para GitHub e LinkedIn. A versão KQL e a prática no Sentinel são etapas futuras; não foram executadas aqui.
+
+## Resultados documentados e relação com gestão de segurança
+
+O exercício guiado está registrado em [MEU_RELATORIO.md](MEU_RELATORIO.md). O aluno comparou 6 registros e zero alertas após retirar duas falhas com o cenário restaurado de 8 registros e um alerta.
+
+As [evidências visuais](evidencias/LEIA-ME.md) são capturas de relatórios HTML de uma reprodução automatizada dos cenários, com saída real do script. Não são capturas das janelas originais do aluno. Para reproduzir sem alterar o CSV original: `py gerar_evidencias.py`.
+
+![Cenário original: oito eventos e um alerta](evidencias/01-cenario-original.png)
+![Comparação: seis eventos e zero alertas](evidencias/02-cenario-comparacao.png)
+![Dados fictícios e contexto para triagem](evidencias/03-dados-e-triagem.png)
+
+A prática exercita conceitos de monitoramento e gestão de eventos que podem apoiar um **SGSI — Sistema de Gestão da Segurança da Informação**. A relação com as ISO/IEC 27001 e 27002 é introdutória: análise de registros, avaliação de eventos e documentação. O escopo deste laboratório é a triagem local simulada, sem avaliação de conformidade.
+
+Referências: [ISO/IEC 27001 — requisitos para SGSI](https://www.iso.org/standard/27001) e [ISO/IEC 27002 — orientações sobre controles](https://www.iso.org/standard/75652.html).
