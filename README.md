@@ -94,3 +94,7 @@ Para importar dados fictícios, use a seção de importação no painel e seleci
 ## Licença
 
 Distribuído sob a licença MIT. Consulte o arquivo [LICENSE](./LICENSE).
+
+## Laboratório guiado de triagem SOC N1
+
+[Análise de logs de login em Python](labs/lab-02-analise-logs/README.md): exercício local com dados fictícios, regra de cinco falhas seguidas de sucesso em dez minutos, comparação de cenários e [relatório do aluno](labs/lab-02-analise-logs/MEU_RELATORIO.md). Código e roteiro preparados com apoio de IA; execução e interpretação realizadas em estudo guiado. Não exige Azure nem pacotes adicionais e não representa execução no Sentinel.
